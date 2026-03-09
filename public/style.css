@@ -1,0 +1,50 @@
+
+body{
+ margin:0;
+ font-family:Arial;
+ background:#0f172a;
+ color:white;
+}
+
+.sidebar{
+ width:220px;
+ height:100vh;
+ background:#020617;
+ position:fixed;
+ padding:20px;
+}
+
+.sidebar a{
+ display:block;
+ color:white;
+ text-decoration:none;
+ margin:10px 0;
+}
+
+.main{
+ margin-left:240px;
+ padding:20px;
+}
+
+.card{
+ background:#1e293b;
+ padding:20px;
+ border-radius:10px;
+ margin-bottom:15px;
+}
+
+button{
+ background:#6366f1;
+ border:none;
+ color:white;
+ padding:8px 12px;
+ border-radius:5px;
+}
+
+input,textarea{
+ width:100%;
+ padding:8px;
+ margin:6px 0;
+ border:none;
+ border-radius:4px;
+}

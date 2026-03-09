@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tickets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h3>Support</h3>
+
+<a href="dashboard.html">Dashboard</a>
+<a href="tickets.html">Tickets</a>
+
+</div>
+
+<div class="main">
+
+<h1>All Tickets</h1>
+
+<div id="tickets"></div>
+
+</div>
+
+<script>
+
+async function load(){
+
+const r=await fetch("/api/tickets")
+const tickets=await r.json()
+
+const div=document.getElementById("tickets")
+
+tickets.forEach(t=>{
+
+const el=document.createElement("div")
+
+el.className="card"
+
+el.innerHTML=`
+<b>#${t.number} ${t.title}</b><br>
+Status: ${t.status}<br>
+Created: ${t.created}
+`
+
+div.appendChild(el)
+
+})
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>

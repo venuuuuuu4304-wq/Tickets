@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Ticket</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+
+<h1>Create Support Ticket</h1>
+
+<div class="card">
+
+<form action="/api/ticket" method="post" enctype="multipart/form-data">
+
+<input name="title" placeholder="Ticket Title">
+
+<textarea name="message" placeholder="Describe the problem"></textarea>
+
+<input type="file" name="image">
+
+<button>Create Ticket</button>
+
+</form>
+
+</div>
+
+<a href="/login.html">Support Login</a>
+
+</div>
+
+</body>
+</html>

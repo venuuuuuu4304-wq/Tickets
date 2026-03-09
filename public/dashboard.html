@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h3>Support</h3>
+
+<a href="dashboard.html">Dashboard</a>
+<a href="tickets.html">Tickets</a>
+
+</div>
+
+<div class="main">
+
+<h1>Ticket Dashboard</h1>
+
+<div id="tickets"></div>
+
+</div>
+
+<script>
+
+async function load(){
+
+const r=await fetch("/api/tickets")
+const tickets=await r.json()
+
+const div=document.getElementById("tickets")
+
+tickets.forEach(t=>{
+
+const el=document.createElement("div")
+
+el.className="card"
+
+el.innerHTML=`
+<b>#${t.number} ${t.title}</b><br>
+Status: ${t.status}<br>
+Created: ${t.created}<br>
+
+${t.image ? `<img src="/uploads/${t.image}" width="200">` : ""}
+
+<br><br>
+
+<select onchange="status('${t.id}',this.value)">
+<option>Open</option>
+<option>Working</option>
+<option>Closed</option>
+</select>
+`
+
+div.appendChild(el)
+
+})
+
+}
+
+async function status(id,s){
+
+await fetch("/api/status/"+id,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({status:s})
+})
+
+location.reload()
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>

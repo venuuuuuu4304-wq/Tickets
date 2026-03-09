@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "user": "admin",
+      "pass": "admin"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "65eeff4a-21c2-4e5b-aab9-5c2653c4ba70",
+      "number": 33880,
+      "title": "dladplad",
+      "message": "aflasdfkasplöüf",
+      "status": "Closed",
+      "image": null,
+      "created": "9.3.2026, 21:31:16"
+    }
+  ]
+}

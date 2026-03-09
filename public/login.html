@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+
+<h2>Support Login</h2>
+
+<input id="u" placeholder="Username">
+<input id="p" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+async function login(){
+
+const r=await fetch("/api/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+user:document.getElementById("u").value,
+pass:document.getElementById("p").value
+})
+})
+
+if(r.ok) location="/dashboard.html"
+else alert("Login failed")
+
+}
+
+</script>
+
+</body>
+</html>
